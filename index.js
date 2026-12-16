@@ -234,6 +234,8 @@ if (!product || product.length === 0){
 // ========================================================================================================
 
 const btnWL = document.querySelector(".btn-wishList")
+const badgeWL = document.querySelector(".btn-wishlist span")
+
 productContent?.addEventListener("click", (e) => {
     const btn = e.target.closest(".btn-add-wl");
     if (!btn) return;
@@ -245,6 +247,11 @@ productContent?.addEventListener("click", (e) => {
     item.like = !item.like;
     btn.classList.toggle("active", item.like);
 
+    if (item.length > 0) {
+        badgeWL.classList.add("active");
+    }else {
+        badgeWL.classList.remove("active");
+    }
     if (btnWL.classList.contains("active")) {
         const wlists = product.filter(card => card.like === true);
         addProduct(wlists);
