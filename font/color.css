@@ -1,0 +1,20 @@
+
+:root {
+    --bg-color: hsl(0, 0%, 0%);
+    --bg-2-color: hsla(60, 1%, 16%, 0.766);
+    --bg-image: url(assets/img/john-towner-3Kv48NS4WUU-unsplash.jpg);
+    --text-strock: hsl(0, 0%, 0%);
+    --text-color: hsl(0, 0%, 100%);
+    --text-dark-color: hsla(0, 0%, 26%, 0.668);
+    --primary-color: hsl(0, 92%, 58%);
+    --primary-dark-color: hsl(0, 85%, 22%);
+    --primary-dark2-color: hsla(0, 93%, 22%, 0.266);
+    --shadow-gd: linear-gradient(to bottom, hsla(0, 0%, 43%, 0.1), hsla(0, 1%, 31%, 0.032), hsla(0, 0%, 0%, 0));
+    --gradient-color: linear-gradient(to top, hsl(0, 100%, 14%), hsl(0, 100%, 59%), hsl(0, 100%, 83%));
+    --gradient-2-color: linear-gradient(90deg, hsl(0, 98%, 25%), hsl(0, 100%, 65%));
+    --gradient-3-color: linear-gradient(90deg, hsla(0, 100%, 50%, 0.079), hsla(0, 100%, 50%, 0.022), hsla(0, 100%, 83%, 0), hsla(0, 83%, 46%, 0));
+    --gradient-4-color: linear-gradient(-90deg, hsla(0, 100%, 50%, 0.079), hsla(0, 100%, 50%, 0.022), hsla(0, 100%, 83%, 0), hsla(0, 83%, 46%, 0));
+}
+[data-theme="light"] {
+    --text-color: hsl(0, 0%, 84%);
+}

@@ -1,0 +1,36 @@
+
+@font-face {
+    font-family: "fresh-movee";
+    src: url(font/Fresh-Moves.otf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "kindergo";
+    src: url(font/Kindergo.otf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "influencer";
+    src: url(font/Influencer.ttf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "OLYTHEA";
+    src: url(font/OLYTHEA.ttf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "Fresh Flower";
+    src: url(font/Fresh\ Flower.otf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "DMSans";
+    src: url(font/DMSans_18pt-Black.ttf);
+    font-style: normal;
+}
+@font-face {
+    font-family: "SourceCode";
+    src: url(font/SourceCodePro-Black.ttf);
+    font-style: normal;
+}
