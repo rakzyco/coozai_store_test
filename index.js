@@ -247,13 +247,13 @@ productContent?.addEventListener("click", (e) => {
     item.like = !item.like;
     btn.classList.toggle("active", item.like);
 
-    if (item.length > 0) {
-        badgeWL.classList.add("active");
-    }else {
-        badgeWL.classList.remove("active");
-    }
     if (btnWL.classList.contains("active")) {
         const wlists = product.filter(card => card.like === true);
+        if (wlists.length > 0) {
+            badgeWL.classList.add("active");
+        }else {
+            badgeWL.classList.remove("active");
+        }
         addProduct(wlists);
     }
 });
