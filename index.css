@@ -80,6 +80,7 @@ body {
 .site-header {
     width: 100%;
     background-color: var(--header);
+    -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     position: sticky;
     top: 0;
@@ -380,6 +381,7 @@ body {
             position: absolute;
             top: 0;
     
+            -webkit-backdrop-filter: blur(100px);
             backdrop-filter: blur(100px);
             background: var(--bg-glass);
             z-index: 2;
@@ -706,6 +708,7 @@ body {
         width: 100%;
         padding: 40px 0 20px;
         background: var(--bg-glass);
+        -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
         font-weight: bolder;
         
@@ -844,6 +847,7 @@ body {
             position: absolute;
             top: 0;
             
+            -webkit-backdrop-filter: blur(100px);
             backdrop-filter: blur(100px);
             background: var(--bg-glass);
 
@@ -1012,6 +1016,7 @@ body {
                         border: 1px solid hsl(from var(--font-color-2) h s l / .50);
                         border-bottom: 1px solid var(--font-color-2);
                         background: hsl(from var(--font-color-2) h s l / .10);
+                        -webkit-backdrop-filter: blur(10px);
                         backdrop-filter: blur(10px);
                         opacity: 0;
 
@@ -1312,6 +1317,7 @@ body {
 
     background-color: var(--badge-cart-color-dark);
 
+    -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     z-index: 1;
 
@@ -1715,7 +1721,6 @@ body {
 }
 
 
-
 @media (max-width: 420px) {
     .hero-card-3d {
         scale: .8;
@@ -1753,6 +1758,7 @@ body {
             position: absolute;
             top: 0;
     
+            -webkit-backdrop-filter: blur(100px);
             backdrop-filter: blur(100px);
             background: var(--bg-glass);
             z-index: 2;
