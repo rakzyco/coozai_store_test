@@ -1336,10 +1336,27 @@ body {
     /* right: 0; */
     width: 390px;
     height: 100%;
+    
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    grid-template-areas: 
+    "head"
+    "body"
+    "body"
+    "body"
+    "body"
+    "body"
+    "body"
+    "body"
+    "body"
+    "footer"
+    ;
 
     background: var(--basic-color);
     z-index: 110;
     transition: .2s ease-out;
+
 
     &.open {
         top: 0;
@@ -1354,7 +1371,7 @@ body {
         padding: 15px 20px;
 
         border-bottom: 1px solid var(--line-color);
-
+        grid-area: head;
 
         .drawer-title-group {
             font-family: "DM";
@@ -1389,6 +1406,7 @@ body {
     .drawer-body {
         width: 100%;
 
+        grid-area: body;
         .shipping-progress {
             width: 100%;
             padding: 25px 20px;
@@ -1425,7 +1443,7 @@ body {
         }
         .cart-item-list {
             width: 100%;
-            height: 50%;
+            height: 78%;
             padding: 20px 15px;
             display: flex;
             flex-direction: column;
@@ -1433,6 +1451,7 @@ body {
 
             overflow: auto;
 
+            
             .cart-item {
                 width: 100%;
                 height: 85px;
@@ -1548,10 +1567,14 @@ body {
     }
     .drawer-footer {
         width: 100%;
-        position: absolute;
-        bottom: 0;
         border-top: 1px solid var(--line-color);
         padding: 15px;
+
+        background: var(--basic-color);
+
+        
+        grid-area: footer;
+        z-index: 3;
 
         .promo-box {
             width: 100%;
@@ -1859,5 +1882,12 @@ body {
     }
     to {
         scale: 1;
+    }
+}
+
+
+@media (min-width: 1950px) {
+    .cart-item-list {
+        height: 700px;
     }
 }
