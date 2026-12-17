@@ -690,3 +690,12 @@ document.addEventListener("keydown", (e) => {
         backDrop?.classList.toggle("open-cart");
     }
 });
+
+// ==========================================================================================
+// Button Link
+// ==========================================================================================
+const btnToBuy = document.querySelector(".btn-to-buy");
+
+btnToBuy.addEventListener("click", () => {
+    window.location.href = "#product";
+})
