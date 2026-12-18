@@ -347,7 +347,7 @@ const drawer = document.querySelector(".cart-drawer");
 const drawerLeave = document.querySelector(".leave-drawer");
 const backDrop = document.querySelector(".overlay-backdrop");
 
-const badgeCount = document.querySelectorAll(".badge-count");
+const badgeCount = document.querySelectorAll(".btn-cart .badge-count");
 const shippingProgress = document.querySelector(".shipping-progress");
 const cartList = document.querySelector(".cart-item-list");
 
