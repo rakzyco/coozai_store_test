@@ -8,7 +8,7 @@ const product = [
 
         category: "គ្រឿងអេលិចត្រូនិក",
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
-        raitng: 4.9,
+        rating: 4.9,
         price: 199.00,
         qty: 1,
         recommand: "best"
@@ -21,7 +21,7 @@ const product = [
 
         category: "សម្លៀកបំពាក់",
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
-        raitng: 4.9,
+        rating: 4.5,
         price: 199.00,
         qty: 1,
         recommand: "normal"
@@ -34,7 +34,7 @@ const product = [
 
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
         category: "ស្បែកជើង",
-        raitng: 4.9,
+        rating: 4.1,
         price: 199.00,
         
         qty: 1,
@@ -49,7 +49,7 @@ const product = [
 
         category: "គ្រឿងអេលិចត្រូនិក",
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
-        raitng: 4.9,
+        rating: 3.9,
         price: 199,
 
         qty: 1,
@@ -63,7 +63,7 @@ const product = [
 
         category: "សម្លៀកបំពាក់",
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
-        raitng: 4.9,
+        rating: 4.5,
         price: 199.00,
         qty: 1,
         recommand: "normal"
@@ -76,7 +76,7 @@ const product = [
 
         title: "កាសស្តាប់ត្រចៀក NOVA Pro X",
         category: "ស្បែកជើង",
-        raitng: 4.9,
+        rating: 2.2,
         price: 199.00,
         qty: 1,
         recommand: "normal"
@@ -127,7 +127,7 @@ function addProduct(data) {
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6.73 8.08l-.88.14c-2.54.4-3.8.6-4.09 1.48c-.28.87.62 1.78 2.44 3.6l.63.63c.53.53.79.79.9 1.13s.05.71-.06 1.45l-.14.88c-.4 2.54-.6 3.8.14 4.35s1.9-.05 4.18-1.21l.79-.4c.67-.34 1-.51 1.36-.51s.7.17 1.36.5l.79.4c2.29 1.17 3.44 1.76 4.18 1.22s.54-1.81.14-4.35l-.14-.88c-.11-.74-.17-1.1-.06-1.45s.37-.6.9-1.13l.63-.63c1.81-1.82 2.72-2.73 2.44-3.6s-1.55-1.08-4.1-1.48l-.87-.14c-.73-.12-1.1-.18-1.4-.39c-.29-.2-.46-.54-.8-1.2l-.4-.8C13.5 3.4 12.92 2.26 12 2.26S10.5 3.4 9.33 5.69l-.4.8c-.34.66-.51 1-.8 1.2c-.3.21-.67.27-1.4.39" />
                             </g>
                         </svg>
-                        ${productRecommand.raitng} (240)
+                        ${productRecommand.rating} (240)
                     </span>
                 </div>
             </div>
@@ -190,7 +190,7 @@ function addProduct(data) {
                             </g>
                         </svg>
                         <!-- RATING Change -->
-                        ${card.raitng}
+                        ${card.rating}
                         <!-- RATING NUMBER -->
                     </div>
                     <!-- ====[ FOOTER CART ]==== -->
@@ -280,17 +280,53 @@ btnWL.addEventListener("click", toggleWishlist);
 // FILTER & SHOT SELECT
 // ========================================================================================================
 
+
+
 const tabBtn = document.querySelectorAll(".tab-btn");
-const sortText = document.querySelector(".sort-item");
+const sortText = document.querySelector(".sort-item"); 
+const sortSelect = document.querySelector(".shot-select");
+
+let currentALL = "all";
+let currentSort = "featured";
+function getFinalPrice(item) {
+    const sale = Number(item.sale) || 0; // ការពារករណីផលិតផលខ្លះគ្មាន sale ឬជា null/undefined
+    return item.price - (item.price * sale / 100);
+}
+
+function updateView() {
+    let result = currentALL === "all" 
+        ? [...product] 
+        : product.filter(card => card.category === currentALL);
+
+    switch (currentSort) {
+        case "price-asc":
+            result.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
+            break;
+        case "price-desc":
+            result.sort((a, b) => getFinalPrice(b) - getFinalPrice(a));
+            break;
+        case "rating-desc":
+            result.sort((a, b) => b.rating - a.rating);
+            break;
+        case "featured":
+            default:
+        break;
+    }
+    addProduct(result);
+    sortText.innerHTML =`បង្ហាញ ${result.length} ផលិតផល`;
+}
+sortSelect.addEventListener("change", (e) => {
+    currentSort = e.target.value;
+    updateView();
+})
+
+
 tabBtn.forEach(btn => {
     btn.addEventListener("click", () => {
         if (!btn) return;
-        const getCate = btn.dataset.category;
+        currentALL = btn.dataset.category;
 
-        const filterPD = getCate === "all" ? product : product.filter(card => card.category === getCate);
-
-        addProduct(filterPD);
-        sortText.innerHTML =`បង្ហាញ ${filterPD.length} ផលិតផល`;
+        updateView();
         tabBtn.forEach(item => item.classList.remove("active"));
         btn.classList.add("active");
     });
@@ -699,3 +735,19 @@ const btnToBuy = document.querySelector(".btn-to-buy");
 btnToBuy.addEventListener("click", () => {
     window.location.href = "#product";
 })
+
+const ua = navigator.userAgent;
+const linkCSS = document.getElementById("ios")
+
+// ឆែក iOS (រួមទាំង iPadOS ជំនាន់ថ្មីដែលបន្លំខ្លួនជា Mac)
+const isIOS = /iPad|iPhone|iPod/.test(ua) || 
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// ឆែក Android
+const isAndroid = /android/i.test(ua);
+
+if (isIOS) {
+    linkCSS.href = "ios.css";
+} else if (isAndroid) {
+    linkCSS.href = "index.css";
+}
