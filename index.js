@@ -229,52 +229,6 @@ if (!product || product.length === 0){
 // ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-// ========================================================================================================
-// WISHLIST
-// ========================================================================================================
-
-const btnWL = document.querySelector(".btn-wishList")
-const badgeWL = document.querySelector(".btn-wishList .badge-count")
-function updateCount() {
-    const countWL = product.filter(card => card.like === true).length;
-    if (countWL > 0) {
-        badgeWL.classList.add("active");
-    } else {
-        badgeWL.classList.remove("active");
-    }
-    badgeWL.textContent = `${countWL}`;
-}
-productContent?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".btn-add-wl");
-    if (!btn) return;
-    const id = Number(btn.dataset.id);
-    const item = product.find(card => card.id === id);
-
-    if (!item) return;
-
-    item.like = !item.like;
-    btn.classList.toggle("active", item.like);
-
-    updateCount();
-    if (btnWL.classList.contains("active")) {
-        const wlists = product.filter(card => card.like === true);
-        addProduct(wlists);
-    }
-});
-
-function toggleWishlist() {
-    const isActive = btnWL.classList.toggle("active");
-    if (isActive) {
-        const wlists = product.filter(card => card.like === true);
-        addProduct(wlists);
-    } else {
-        addProduct(product);
-    }
-}
-btnWL.addEventListener("click", toggleWishlist);
-
-
-
 
 // ========================================================================================================
 // FILTER & SHOT SELECT
@@ -333,6 +287,50 @@ tabBtn.forEach(btn => {
 });
 
 sortText.innerHTML =`បង្ហាញ ${product.length} ផលិតផល`;
+
+// ========================================================================================================
+// WISHLIST
+// ========================================================================================================
+
+const btnWL = document.querySelector(".btn-wishList")
+const badgeWL = document.querySelector(".btn-wishList .badge-count")
+function updateCount() {
+    const countWL = product.filter(card => card.like === true).length;
+    if (countWL > 0) {
+        badgeWL.classList.add("active");
+    } else {
+        badgeWL.classList.remove("active");
+    }
+    badgeWL.textContent = `${countWL}`;
+}
+productContent?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-add-wl");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const item = product.find(card => card.id === id);
+
+    if (!item) return;
+
+    item.like = !item.like;
+    btn.classList.toggle("active", item.like);
+
+    updateCount();
+    if (btnWL.classList.contains("active")) {
+        const wlists = product.filter(card => card.like === true);
+        addProduct(wlists);
+    }
+});
+
+function toggleWishlist() {
+    const isActive = btnWL.classList.toggle("active");
+    if (isActive) {
+        const wlists = product.filter(card => card.like === true);
+        addProduct(wlists);
+    } else {
+        updateView()
+    }
+}
+btnWL.addEventListener("click", toggleWishlist);
 
 // ========================================================================================================
 // DRAWER OR ADD OR CART
